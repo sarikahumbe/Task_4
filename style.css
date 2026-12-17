@@ -1,0 +1,159 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #f3f5f2;
+  color: #252820;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  width: min(100%, 500px);
+  padding: 28px;
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px #00000012;
+}
+
+h1 {
+  margin: 0 0 22px;
+  text-align: center;
+}
+
+#task-form {
+  display: flex;
+  gap: 10px;
+}
+
+#task-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #d8ddd2;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #82a85b;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #6f914b;
+}
+
+#task-list {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #edf0e9;
+}
+
+.task span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.task.completed span {
+  color: #92978a;
+  text-decoration: line-through;
+}
+
+.complete-button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #cbd2c3;
+  background: white;
+  color: #425b2c;
+}
+
+.delete-button {
+  padding: 6px 10px;
+  background: #f2e7e4;
+  color: #9b4938;
+}
+
+/* Keep media and other wide content inside the available screen width. */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablet and phone layout. */
+@media (max-width: 768px) {
+  body {
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .app {
+    width: 100%;
+    padding: clamp(18px, 5vw, 26px);
+  }
+
+  h1 {
+    font-size: clamp(1.5rem, 6vw, 1.9rem);
+  }
+
+  #task-form {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #task-input,
+  #task-form button {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .task {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .delete-button {
+    min-height: 40px;
+  }
+}
+
+/* Add breathing room on very narrow phone screens. */
+@media (max-width: 380px) {
+  body {
+    padding: 10px;
+  }
+
+  .app {
+    padding: 16px 14px;
+  }
+
+  .task {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .delete-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
